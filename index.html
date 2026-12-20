@@ -82,24 +82,27 @@ section{margin-top:.5rem}
 .map-note a{color:var(--dim)}
 .legend{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-size:.75rem;font-weight:800;color:var(--dim);margin-top:.75rem}
 .legend span{display:inline-flex;align-items:center;gap:.4rem}
-.legend .mini-x{display:inline-flex;align-items:center;justify-content:center;width:1.35rem;height:1.35rem;border-radius:999px;background:#fff3d6;border:2px dashed var(--coral);color:var(--coral);font-family:var(--font-display);font-weight:800;font-size:.8rem;line-height:1}
-.legend .mini-x.done{background:var(--accent);border-color:var(--accent);border-style:solid;color:#fff}
-.legend .mini-x.locked{background:var(--surface-alt);border-color:var(--locked);color:var(--locked)}
-.legend .mini-chest{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:.45rem;background:var(--gold);border:2px solid #fffaf0;box-shadow:0 1px 4px rgba(59,42,26,.35);font-size:.85rem;line-height:1}
-/* Pin de missão: o X do mapa do tesouro, em pergaminho */
-.treasure-pin{position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;background:#fff3d6;border:2px dashed #e4572e;box-shadow:0 2px 7px rgba(59,42,26,.45);font-family:var(--font-display);font-weight:800;font-size:19px;line-height:1;color:#e4572e}
-.treasure-pin--done{background:#166e5a;border:2px solid #fffaf0;color:#fff}
-.treasure-pin--locked{background:#e9dfc9;border:2px dashed #9a8a70;color:#9a8a70}
-.treasure-pin--selected{outline:3px solid #e8a020;outline-offset:2px;width:40px;height:40px;font-size:22px}
-.treasure-pin .pin-num{position:absolute;right:-7px;bottom:-7px;min-width:17px;height:17px;padding:0 3px;border-radius:999px;background:#3b2a1a;color:#fff3d6;border:1.5px solid #fffaf0;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
-.treasure-pin .pin-badge{position:absolute;left:-8px;top:-8px;width:18px;height:18px;border-radius:999px;background:#e8a020;color:#3b2a1a;border:1.5px solid #fffaf0;font-size:11px;display:flex;align-items:center;justify-content:center;line-height:1}
-/* Pin de memória: baú dourado com a foto da visita e contador */
-.memory-pin{position:relative;width:42px;height:42px;border-radius:12px;background:#e8a020;border:3px solid #fffaf0;box-shadow:0 3px 9px rgba(59,42,26,.5);display:flex;align-items:center;justify-content:center;overflow:visible}
-.memory-pin img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}
-.memory-pin .chest{font-size:22px;line-height:1}
-.memory-pin .mem-count-badge{position:absolute;right:-9px;top:-9px;min-width:20px;height:20px;padding:0 4px;border-radius:999px;background:#e4572e;color:#fff;border:2px solid #fffaf0;font-family:var(--font-display);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
-.memory-pin--selected{outline:3px solid #166e5a;outline-offset:2px}
+/* Mini pin da legenda: mesmo formato do pin do mapa */
+.legend .mini-pin{position:relative;flex:none;width:1.05rem;height:1.05rem;border-radius:999px 999px 999px 0;transform:rotate(-45deg);border:2px solid #fffaf0;box-shadow:0 1px 3px rgba(59,42,26,.4)}
+.legend .mini-pin::after{content:"";position:absolute;inset:28%;border-radius:999px;background:#fffaf0}
+.legend .mini-pin.open{background:#e4572e}
+.legend .mini-pin.done{background:#166e5a}
+.legend .mini-pin.locked{background:#9a8a70}
+.legend .mini-pin.surprise{background:#e8a020}
+/* Pin único de localização, igual mapa comum: a ponta marca o lugar,
+   a cor diz o estado. Foto nunca vai no pin — ela mora no card. */
+.map-pin{position:relative;width:36px;height:46px;filter:drop-shadow(0 3px 4px rgba(59,42,26,.45))}
+.map-pin svg{display:block;width:100%;height:100%}
+.map-pin .pin-inner{position:absolute;left:50%;top:17px;transform:translate(-50%,-50%);font-family:var(--font-display);font-weight:800;font-size:13px;line-height:1;color:#3b2a1a}
+.map-pin .pin-count{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;padding:0 4px;border-radius:999px;background:#3b2a1a;color:#fff3d6;border:2px solid #fffaf0;font-family:var(--font-display);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.map-pin--selected{width:46px;height:59px;filter:drop-shadow(0 4px 6px rgba(59,42,26,.55))}
+.map-pin--selected .pin-inner{top:22px;font-size:16px}
 .leaflet-div-icon{background:transparent;border:0}
+/* Zoom tem que funcionar no dedo: pinça, duplo toque e botões grandes */
+#map,.leaflet-container{touch-action:none}
+.leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:24px;font-weight:700;color:#3b2a1a}
+.leaflet-control-attribution{font-size:10px}
+.selected-cover{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:1rem;border:2px solid var(--gold);display:block;margin-bottom:1rem}
 /* Memórias dentro do card do ponto tocado */
 .point-memories{margin-top:1.1rem;border-top:2px dashed var(--border);padding-top:.9rem}
 .point-memories h3{font-size:1.05rem}
@@ -259,17 +262,17 @@ textarea.input{resize:vertical}
       <button type="button" class="chip-btn" data-filter="colatina" aria-pressed="true">Colatina</button>
       <button type="button" class="chip-btn" data-filter="longe" aria-pressed="false">Passeios longe</button>
       <button type="button" class="chip-btn" data-filter="tudo" aria-pressed="false">Tudo</button>
-      <span class="hint" id="map-hint">Toque no ✕ pra missão, no baú pras memórias</span>
+      <span class="hint" id="map-hint">Pinça ou botões +/− pra ampliar · toque num pin pra abrir o card</span>
     </div>
     <div class="map-box" id="map-box">
       <div id="map" aria-label="Mapa interativo com os pontos da caça ao tesouro"></div>
     </div>
     <p class="map-note hidden" id="map-fallback-note">Mapa interativo indisponível aqui — imagem do mapa de Colatina. As missões estão na aba Missões. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></p>
     <div class="legend" aria-label="Legenda dos pins">
-      <span><i class="mini-x" aria-hidden="true">✕</i> Missão aberta</span>
-      <span><i class="mini-x done" aria-hidden="true">✕</i> Missão concluída</span>
-      <span><i class="mini-x locked" aria-hidden="true">✕</i> Capítulo bloqueado</span>
-      <span><i class="mini-chest" aria-hidden="true">🧰</i> Memória registrada (foto no baú)</span>
+      <span><i class="mini-pin open" aria-hidden="true"></i> Missão aberta</span>
+      <span><i class="mini-pin done" aria-hidden="true"></i> Memória registrada</span>
+      <span><i class="mini-pin surprise" aria-hidden="true"></i> Missão Surpresa</span>
+      <span><i class="mini-pin locked" aria-hidden="true"></i> Capítulo bloqueado</span>
     </div>
     <div id="selected-point"></div>
   </section>
@@ -531,8 +534,8 @@ function hasCoords(obj) {
   return obj && obj.lat !== null && obj.lat !== undefined &&
     obj.lng !== null && obj.lng !== undefined;
 }
-/* Missões Surpresa com localização viram baú no mapa, agrupadas pelo nome:
-   casa da vovó visitada 5 vezes = um baú com 5 memórias dentro. */
+/* Missões Surpresa com localização viram pin dourado no mapa, agrupadas
+   pelo nome: casa da vovó visitada 5 vezes = um pin com 5 memórias. */
 function surpriseGroups() {
   var groups = {};
   surpriseMemories().forEach(function (m) {
@@ -623,12 +626,11 @@ function renderHeader(points) {
     : "Nível máximo da caça. Lendas!";
 }
 
-/* ---------- mapa clicável estilo tesouro (Leaflet + OpenStreetMap) ----------
-   Cada ponto tem até dois pins, separados de propósito:
-   - ✕ de pergaminho = a missão (aberta, concluída ou bloqueada)
-   - baú dourado com foto = as memórias já registradas ali
-   Tocar em qualquer um abre o card do ponto com a missão e, embaixo,
-   cada visita registrada: foto, data e quem foi. */
+/* ---------- mapa clicável igual ao De Olho (Leaflet + OpenStreetMap) ----------
+   Um pin de localização por lugar, a cor diz o estado:
+   coral = missão aberta, verde = memória registrada, dourado = surpresa,
+   cinza = capítulo bloqueado. Sem foto no pin: tocar abre o card embaixo
+   do mapa com a foto, a missão e cada visita registrada. */
 var leafletMap = null;
 var markersLayer = null;
 var mapFailed = false;
@@ -656,26 +658,26 @@ function visibleSurpriseGroups() {
     return mapFilter === "longe" ? far : !far;
   });
 }
-function selectOnMap(id, toMemories) {
+function selectOnMap(id) {
   selectedId = id;
   renderMap();
-  var target = document.getElementById(toMemories ? "selected-memories" : "selected-card") ||
-    document.getElementById("selected-card");
+  var target = document.getElementById("selected-card");
   if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
-function memoryPinIcon(memories, isSelected, centered) {
-  var cover = memories.filter(function (m) { return m.photo; })[0];
+var PIN_COLORS = { open: "#e4572e", done: "#166e5a", locked: "#9a8a70", surprise: "#e8a020" };
+function pinIcon(status, inner, isSelected, count) {
   return L.divIcon({
     className: "",
-    html: '<div class="memory-pin' + (isSelected ? " memory-pin--selected" : "") + '">' +
-      (cover
-        ? '<img src="' + cover.photo + '" alt="" />'
-        : '<span class="chest" aria-hidden="true">🧰</span>') +
-      '<span class="mem-count-badge">' + memories.length + "</span></div>",
-    iconSize: [42, 42],
-    /* Ao lado de um ✕, deslocado pra cima-direita pra missão e memória
-       não se esconderem; baú de surpresa fica centrado no lugar. */
-    iconAnchor: centered ? [21, 21] : [-8, 50]
+    html: '<div class="map-pin' + (isSelected ? " map-pin--selected" : "") + '">' +
+      '<svg viewBox="0 0 36 46" aria-hidden="true">' +
+      '<path d="M18 44.5C18 44.5 3.5 29 3.5 17.8C3.5 9.3 10 2.5 18 2.5C26 2.5 32.5 9.3 32.5 17.8C32.5 29 18 44.5 18 44.5Z" ' +
+      'fill="' + PIN_COLORS[status] + '" stroke="#fffaf0" stroke-width="2.5"/>' +
+      '<circle cx="18" cy="17" r="9" fill="#fffaf0"/></svg>' +
+      '<span class="pin-inner" aria-hidden="true">' + inner + "</span>" +
+      (count > 1 ? '<span class="pin-count">' + count + "</span>" : "") +
+      "</div>",
+    iconSize: isSelected ? [46, 59] : [36, 46],
+    iconAnchor: isSelected ? [23, 57] : [18, 44]
   });
 }
 function renderMap() {
@@ -692,7 +694,20 @@ function renderMap() {
     return;
   }
   if (!leafletMap) {
-    leafletMap = L.map("map", { scrollWheelZoom: false });
+    leafletMap = L.map("map", {
+      zoomControl: false,
+      scrollWheelZoom: true,
+      touchZoom: true,
+      doubleClickZoom: true,
+      boxZoom: true,
+      keyboard: true,
+      zoomSnap: 0.5,
+      wheelPxPerZoomLevel: 80,
+      tapTolerance: 15,
+      minZoom: 8,
+      maxZoom: 18
+    });
+    L.control.zoom({ position: "bottomright", zoomInTitle: "Ampliar o mapa", zoomOutTitle: "Diminuir o mapa" }).addTo(leafletMap);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -710,49 +725,33 @@ function renderMap() {
     var loc = pointLocation(point);
     if (!loc) return;
     var number = points.indexOf(point) + 1;
-    var status = done[point.id] ? "done" : !isUnlocked(point.chapter, doneCount) ? "locked" : "open";
     var memories = memoriesForPoint(point.id);
-    var isSelected = point.id === selectedId;
-    var icon = L.divIcon({
-      className: "",
-      html: '<div class="treasure-pin treasure-pin--' + status +
-        (isSelected ? " treasure-pin--selected" : "") + '"><span aria-hidden="true">✕</span>' +
-        (status === "done" ? '<span class="pin-badge" aria-hidden="true">✓</span>' : "") +
-        (status === "locked" ? '<span class="pin-badge" aria-hidden="true">🔒</span>' : "") +
-        '<span class="pin-num">' + number + "</span></div>",
-      iconSize: isSelected ? [40, 40] : [34, 34],
-      iconAnchor: isSelected ? [20, 20] : [17, 17]
-    });
+    var status = memories.length > 0 ? "done"
+      : !isUnlocked(point.chapter, doneCount) ? "locked" : "open";
+    var inner = status === "done" ? "✓" : status === "locked" ? "🔒" : number;
     var marker = L.marker([loc.lat, loc.lng], {
-      icon: icon, keyboard: true,
-      title: "Missão " + number + ": " + point.name +
-        (status === "done" ? " (concluída)" : status === "locked" ? " (capítulo bloqueado)" : "")
+      icon: pinIcon(status, inner, point.id === selectedId, memories.length),
+      keyboard: true,
+      title: point.name +
+        (status === "done"
+          ? " — " + memories.length + (memories.length === 1 ? " memória" : " memórias") + ", tocar pra abrir o card"
+          : status === "locked" ? " — capítulo bloqueado"
+          : " — missão aberta, tocar pra abrir o card")
     });
-    marker.on("click", function () { selectOnMap(point.id, false); });
+    marker.on("click", function () { selectOnMap(point.id); });
     marker.addTo(markersLayer);
     bounds.push([loc.lat, loc.lng]);
-
-    if (memories.length > 0) {
-      var memMarker = L.marker([loc.lat, loc.lng], {
-        icon: memoryPinIcon(memories, isSelected), keyboard: true, zIndexOffset: 1000,
-        title: memories.length + (memories.length === 1 ? " memória" : " memórias") +
-          " em " + point.name + " — tocar pra ver"
-      });
-      memMarker.on("click", function () { selectOnMap(point.id, true); });
-      memMarker.addTo(markersLayer);
-    }
   });
 
-  /* Baús de Missão Surpresa com GPS (casa da vovó, supermercado…):
-     sem ✕, porque não são missão fixa do mapa. */
+  /* Pins dourados de Missão Surpresa com GPS (casa da vovó, supermercado…). */
   groups.forEach(function (group) {
-    var isSelected = group.id === selectedId;
     var marker = L.marker([group.lat, group.lng], {
-      icon: memoryPinIcon(group.memories, isSelected, true), keyboard: true, zIndexOffset: 1000,
-      title: group.name + ": " + group.memories.length +
-        (group.memories.length === 1 ? " memória" : " memórias") + " — tocar pra ver"
+      icon: pinIcon("surprise", "★", group.id === selectedId, group.memories.length),
+      keyboard: true,
+      title: group.name + " — " + group.memories.length +
+        (group.memories.length === 1 ? " memória" : " memórias") + ", tocar pra abrir o card"
     });
-    marker.on("click", function () { selectOnMap(group.id, true); });
+    marker.on("click", function () { selectOnMap(group.id); });
     marker.addTo(markersLayer);
     bounds.push([group.lat, group.lng]);
   });
@@ -774,7 +773,7 @@ function renderMap() {
 function memoryListHtml(memories, placeName) {
   if (memories.length === 0) {
     return '<p class="none">Nenhuma memória aqui ainda. A primeira foto registrada ' +
-      "vira um baú dourado neste ponto do mapa. 🧰</p>";
+      "muda o pin pra verde e aparece aqui no card. 📷</p>";
   }
   return '<ul class="memory-list">' + memories.map(function (memory) {
     var who = participantNames(memory);
@@ -782,7 +781,7 @@ function memoryListHtml(memories, placeName) {
       (memory.photo
         ? '<img class="thumb" src="' + memory.photo + '" alt="Foto da família em ' +
           esc(placeName) + ", em " + formatDate(memory.takenOn) + '" loading="lazy" />'
-        : '<span class="thumb-none" aria-hidden="true">🧰</span>') +
+        : '<span class="thumb-none" aria-hidden="true">📷</span>') +
       '<div class="grow"><p class="when">' + formatDate(memory.takenOn) + "</p>" +
       (who.length > 0
         ? '<p class="who">' + who.map(function (name) {
@@ -798,7 +797,7 @@ function memoryListHtml(memories, placeName) {
 }
 function memoriesSectionHtml(memories, placeName) {
   return '<div class="point-memories" id="selected-memories">' +
-    "<h3>🧰 Memórias neste ponto" +
+    "<h3>📷 Memórias neste ponto" +
     (memories.length > 0
       ? " · " + memories.length + (memories.length === 1 ? " visita" : " visitas")
       : "") + "</h3>" +
@@ -811,17 +810,22 @@ function renderSelected(points) {
   /* Baú de Missão Surpresa tocado no mapa. */
   var group = surpriseGroups().filter(function (g) { return g.id === selectedId; })[0];
   if (group) {
+    var groupCover = group.memories.filter(function (m) { return m.photo; })[0];
     wrap.innerHTML =
       '<article class="card selected-card" id="selected-card">' +
-      '<div class="card-head"><span class="seal done" aria-hidden="true">🧰</span>' +
+      (groupCover
+        ? '<img class="selected-cover" src="' + groupCover.photo + '" alt="Foto da família em ' +
+          esc(group.name) + '" />'
+        : "") +
+      '<div class="card-head"><span class="seal done" aria-hidden="true">★</span>' +
       '<div class="grow"><h2>' + esc(group.name) + "</h2>" +
       '<p class="area">✨ Missão Surpresa · fora do mapa fixo</p>' +
       '<span class="chips"><span class="xp-chip">★ ' + SURPRISE_XP + " XP por visita</span>" +
-      '<span class="dist-chip">🧰 ' + group.memories.length +
+      '<span class="dist-chip">📷 ' + group.memories.length +
       (group.memories.length === 1 ? " memória" : " memórias") + "</span></span>" +
       "</div></div>" +
       '<p class="mission">Cada vez que vocês foram, ficou uma memória aqui. ' +
-      "Na próxima visita, registra de novo e o baú cresce.</p>" +
+      "Na próxima visita, registra de novo e o pin guarda todas.</p>" +
       memoriesSectionHtml(group.memories, group.name) +
       '<div class="actions">' +
       '<button type="button" class="btn btn-gold" data-surprise-name="' + esc(group.name) +
@@ -837,7 +841,7 @@ function renderSelected(points) {
     wrap.innerHTML = '<p class="empty-hint">Um ponto por passeio, sem pressa. ' +
       (mapFailed
         ? "Escolha a aventura do dia na aba Missões. 🧭"
-        : "Toque num ✕ do mapa pra ver a missão — e num baú 🧰 pra rever as memórias daquele lugar. 🧭") +
+        : "Toque num pin do mapa pra abrir o card: missão, foto e memórias daquele lugar. 🧭") +
       "</p>";
     return;
   }
@@ -846,8 +850,13 @@ function renderSelected(points) {
   var unlocked = isUnlocked(point.chapter, doneCount);
   var number = points.indexOf(point) + 1;
   var memories = memoriesForPoint(point.id);
+  var cover = memories.filter(function (m) { return m.photo; })[0];
   wrap.innerHTML =
     '<article class="card selected-card" id="selected-card">' +
+    (cover
+      ? '<img class="selected-cover" src="' + cover.photo + '" alt="Foto da família em ' +
+        esc(point.name) + '" />'
+      : "") +
     '<div class="card-head">' + seal(!!done[point.id], !unlocked, number) +
     '<div class="grow"><h2>' + esc(point.name) + "</h2>" +
     '<p class="area">' + esc(point.areaLabel) + "</p>" + xpChips(point) + "</div></div>" +
@@ -1262,10 +1271,10 @@ function bindParticipants(prefix, selected, onChange) {
   });
 }
 
-/* GPS opcional pra memória virar baú no mapa (só se estiverem no lugar). */
+/* GPS opcional pra memória virar pin no mapa (só se estiverem no lugar). */
 function gpsBoxHtml(prefix, hint) {
   return '<div class="gps-box" id="' + prefix + '-gps-box">' +
-    '<button type="button" class="btn btn-outline" id="' + prefix + '-gps">🧰 Marcar no mapa (usar minha localização)</button>' +
+    '<button type="button" class="btn btn-outline" id="' + prefix + '-gps">📍 Marcar no mapa (usar minha localização)</button>' +
     "<p>" + hint + "</p>" +
     '<p class="error-text hidden" id="' + prefix + '-gps-error" role="alert">Não consegui pegar o GPS. Sem problema, dá pra salvar sem marcar.</p>' +
     "</div>";
@@ -1283,10 +1292,10 @@ function bindGps(prefix, holder) {
     navigator.geolocation.getCurrentPosition(function (pos) {
       holder.coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       document.getElementById(prefix + "-gps-box").innerHTML =
-        '<p class="ok">🧰 Lugar marcado — essa memória vira um baú no mapa.</p>';
+        '<p class="ok">📍 Lugar marcado — essa memória vira um pin no mapa.</p>';
     }, function () {
       btn.disabled = false;
-      btn.textContent = "🧰 Marcar no mapa (usar minha localização)";
+      btn.textContent = "📍 Marcar no mapa (usar minha localização)";
       document.getElementById(prefix + "-gps-error").classList.remove("hidden");
     }, { enableHighAccuracy: true, timeout: 12000 });
   });
@@ -1309,7 +1318,7 @@ function openRegister(pointId) {
     "<small>A foto da dupla aqui é o tesouro da missão</small></button></div>" +
     '<p class="error-text hidden" id="reg-photo-error" role="alert"></p>' +
     (hasCoords(point) ? "" : gpsBoxHtml("reg",
-      "Esse ponto ainda não tem lugar no mapa. Se estiverem lá agora, marquem pra memória virar um baú 🧰 no mapa.")) +
+      "Esse ponto ainda não tem lugar no mapa. Se estiverem lá agora, marquem pra memória virar um pin verde no mapa.")) +
     '<label class="field" for="reg-date">Dia do passeio</label>' +
     '<input class="input" id="reg-date" type="date" value="' + todayIso() + '" max="' + todayIso() + '" />' +
     participantsHtml("reg", participants, "") +
@@ -1422,7 +1431,7 @@ function openSurprise(prefillName) {
   var photoData = null;
   var gpsHolder = { coords: null };
   openSheet("✨ Missão Surpresa",
-    '<p class="sub">Fora do mapa fixo, sem cadastro prévio: registra agora e vale <strong>★ ' + SURPRISE_XP + ' XP</strong> cada vez. Casa da vovó pode repetir toda semana — e marcando o lugar, cada visita entra no mesmo baú 🧰 do mapa.</p>' +
+    '<p class="sub">Fora do mapa fixo, sem cadastro prévio: registra agora e vale <strong>★ ' + SURPRISE_XP + ' XP</strong> cada vez. Casa da vovó pode repetir toda semana — e marcando o lugar, cada visita entra no mesmo pin dourado do mapa.</p>' +
     '<label class="field" id="sur-presets-label">Atalho rápido</label>' +
     '<div class="presets" role="group" aria-labelledby="sur-presets-label">' +
     SURPRISE_PRESETS.map(function (preset, i) {
@@ -1438,14 +1447,14 @@ function openSurprise(prefillName) {
     "<small>Com foto, vira página do álbum</small></button></div>" +
     '<p class="error-text hidden" id="sur-photo-error" role="alert"></p>' +
     gpsBoxHtml("sur",
-      "Opcional, só se estiverem lá agora: a memória vira um baú 🧰 no mapa, e as próximas visitas com o mesmo nome entram no mesmo baú. Sem marcar, fica só no álbum.") +
+      "Opcional, só se estiverem lá agora: a memória vira um pin dourado no mapa, e as próximas visitas com o mesmo nome entram no mesmo pin. Sem marcar, fica só no álbum.") +
     '<label class="field" for="sur-date">Dia</label>' +
     '<input class="input" id="sur-date" type="date" value="' + todayIso() + '" max="' + todayIso() + '" />' +
     participantsHtml("sur", participants, "") +
     '<label class="field" for="sur-note">Nota da memória</label>' +
     '<textarea class="input" id="sur-note" rows="3" placeholder="Como foi? Conta pro futuro…"></textarea>' +
     '<button type="button" class="btn btn-gold save-btn" id="sur-save"></button>' +
-    '<p class="fine" id="sur-fine">Fica salvo neste aparelho, entra no álbum e — com o lugar marcado — vira baú no mapa. Dá pra registrar de novo na próxima visita.</p>');
+    '<p class="fine" id="sur-fine">Fica salvo neste aparelho, entra no álbum e — com o lugar marcado — vira pin no mapa. Dá pra registrar de novo na próxima visita.</p>');
   var saveBtn = document.getElementById("sur-save");
   function refreshSaveLabel() {
     saveBtn.textContent = "✨ Registrar e ganhar " +
@@ -1515,7 +1524,7 @@ function openSurprise(prefillName) {
     saveBtn.textContent = "Guardando no álbum…";
     var points = allPoints();
     var beforeXp = xpTotal(points);
-    /* Visita nova num lugar já marcado herda o baú, sem precisar de GPS de novo. */
+    /* Visita nova num lugar já marcado herda o pin, sem precisar de GPS de novo. */
     var knownGroup = surpriseGroups().filter(function (g) {
       return g.id === "surpresa-" + (slugify(name) || "missao");
     })[0];
